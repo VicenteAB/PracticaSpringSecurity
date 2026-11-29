@@ -1,6 +1,6 @@
 package com.example.prueba_seguridad.repository;
 
-import com.example.prueba_seguridad.model.Usuario;
+import com.example.prueba_seguridad.models.Usuario;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;

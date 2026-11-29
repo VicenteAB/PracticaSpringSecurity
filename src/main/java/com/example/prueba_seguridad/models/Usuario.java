@@ -1,4 +1,4 @@
-package com.example.prueba_seguridad.model;
+package com.example.prueba_seguridad.models;
 
 import jakarta.persistence.*;
 
