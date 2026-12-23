@@ -1,6 +1,7 @@
 package com.example.prueba_seguridad.models;
 
 import jakarta.persistence.*;
+import org.jspecify.annotations.Nullable;
 
 @Entity
 @Table(name = "usuarios")
@@ -20,7 +21,15 @@ public class Usuario {
     public Usuario() {
     }
 
+    public Usuario(String username, String password, String rol, boolean activo) {
+        this.username = username;
+        this.password = password;
+        this.rol = rol;
+        this.activo = activo;
+    }
+
     public Usuario(Long id, String username, String password, String rol, boolean activo) {
+        this.id = id;
         this.username = username;
         this.password = password;
         this.rol = rol;
