@@ -24,11 +24,12 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
                 .authorizeHttpRequests(auth -> auth
-                        // 2. Cualquier otra ruta, para cualquier usuario autenticado
+                        .requestMatchers("/auth/**").permitAll()
                         .anyRequest().authenticated()
                 )
-                // 3. Activa autenticación HTTP Basic (ideal para Postman)
-                .httpBasic(Customizer.withDefaults());
+
+                .httpBasic(Customizer.withDefaults())
+                .csrf(csrf -> csrf.disable());
 
         // 4. Termina el método con http.build()
         return http.build();
