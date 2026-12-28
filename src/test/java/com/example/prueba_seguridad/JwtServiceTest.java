@@ -33,21 +33,26 @@ class JwtServiceTest {
 
     @Test
     void extraerUsernameConTokenAlteradoDebeFallar() {
+
         UserDetails usuario = User.withUsername("vendedor")
                 .password("hash-simulado")
                 .roles("VENDEDOR")
                 .build();
 
         String token = jwtService.generarToken(usuario);
-        System.out.println("TOKEN: " + token);
 
         int ultimoIndice = token.length() - 1;
         char reemplazo = token.charAt(ultimoIndice) == 'a' ? 'b' : 'a';
 
         String tokenAlterado = token.substring(0, ultimoIndice) + reemplazo;
-        System.out.println("TOKEN ALTERADO: " + tokenAlterado);
 
-        assertThrows(SignatureException.class, () -> jwtService.extraerUsername(tokenAlterado));
+        try {
+            jwtService.extraerUsername(tokenAlterado);
+            fail("Se esperaba SignatureException al alterar el token");
+        } catch (SignatureException ex) {
+            // Excepción esperada: la firma ya no coincide
+        }
+
         assertFalse(jwtService.esTokenValido(tokenAlterado, usuario));
     }
 }
